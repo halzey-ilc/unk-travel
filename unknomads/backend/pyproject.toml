@@ -1,0 +1,63 @@
+[tool.poetry]
+name = "unknomads-backend"
+version = "0.1.0"
+description = "Unknomads backend (Django + DRF)"
+authors = ["Unknomads <dev@unknomads.com>"]
+readme = "README.md"
+packages = [{ include = "config", from = "src" }, { include = "core", from = "src" }, { include = "tours", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.13"
+Django = "^5.1.6"
+djangorestframework = "^3.15.2"
+django-cors-headers = "^4.6.0"
+python-dotenv = "^1.0.1"
+psycopg = { version = "^3.2.4", extras = ["binary"] }
+gunicorn = "^23.0.0"
+Pillow = "^11.1.0"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.10.0"
+ruff = "^0.9.6"
+mypy = "^1.14.1"
+django-stubs = "^5.1.1"
+djangorestframework-stubs = "^3.15.1"
+pytest = "^8.3.4"
+pytest-django = "^4.9.0"
+types-python-dateutil = "^2.9.0.20241206"
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+fix = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unused_configs = true
+no_implicit_optional = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+check_untyped_defs = true
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py", "*_test.py"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
